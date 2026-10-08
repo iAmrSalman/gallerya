@@ -8,7 +8,7 @@ title: Privacy Policy
 
 # Privacy Policy
 
-**Gallerya** — last updated 5 October 2026
+**Gallerya** — last updated 8 October 2026
 
 Gallerya does not collect, transmit, or store any personal information. There is no account, no
 sign-in, and no server. This policy exists to say exactly that, and to explain the three places where
@@ -29,7 +29,10 @@ confirming.
 
 - **Settings** — what to include in a backup, reminder preferences, cleanup thresholds.
 - **A record of what has been backed up** — filenames, dates, sizes, and content hashes, so a second
-  backup can skip what the drive already holds.
+  backup can skip what the drive already holds, and, for a photo that has one, the place it was
+  taken, so the drive keeps it after the photo leaves your phone.
+- **Trips** — the archive's trips are worked out on your device, from where your photos were taken
+  and a list of cities built into the app. No location is looked up online or sent anywhere.
 - **Thumbnails** — small previews, written to your drive alongside the archive.
 
 All of it is stored locally on your device or on your drive. None of it is sent anywhere.

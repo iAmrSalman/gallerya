@@ -494,6 +494,7 @@ header.hero h1 { font-size: clamp(2rem, 11cqw, 3.75rem); }
 }
 .feature figcaption { color: var(--faint); font-size: 0.8125rem; margin-top: 14px; max-width: 30em; margin-inline: auto; }
 .feature .grid.two { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 22px; }
+.feature .grid.two .panel.wide { grid-column: 1 / -1; }
 .feature .panel { padding: 22px; }
 .feature > div > p { max-width: 38em; }
 @media (max-width: 860px) {
