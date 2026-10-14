@@ -1,0 +1,46 @@
+---
+layout: default
+layout_kind: prose
+title: Half price for Product Hunt
+description: >-
+  The Gallerya full version for $2.49 instead of $4.99, for Product Hunt, until Monday 26 October 2026.
+robots: noindex, follow
+sitemap: false
+---
+{%- comment -%}
+  The short address in the Product Hunt post and gallery. Most Product Hunt visitors are on a
+  computer, and an App Store offer link only opens on an iPhone or iPad, so the page carries the
+  link as a button for phones and as a QR code for everyone else. The code is a custom offer code
+  in App Store Connect (Full Version → Offer Codes → "Product Hunt 50% off"); it stops working at
+  00:00 Pacific on 27 October, and so does this page, which then just says so.
+{%- endcomment -%}
+{%- assign redeem = "https://apps.apple.com/redeem?ctx=offercodes&amp;id=6812938130&amp;code=PRODUCTHUNT" -%}
+<div id="offer">
+  <h1>Half price, for Product Hunt</h1>
+  <p>The full version of Gallerya for <strong>$2.49 instead of $4.99</strong>, until Monday 26 October.
+  It's a one-time purchase, yours for life, and the first 200 items are free either way, so you can
+  try it before you buy.</p>
+  <p class="ctas" style="justify-content:flex-start;margin:26px 0">
+    <a class="cta" href="{{ redeem }}">Get the full version for $2.49</a>
+  </p>
+  <p>On a computer? Point your iPhone or iPad camera at this code:</p>
+  <p><img src="{{ '/assets/ph-qr.png' | relative_url }}" width="235" height="235"
+     alt="QR code for the Gallerya Product Hunt offer" style="border-radius:14px"></p>
+  <p>The App Store shows the price before you pay, and installs Gallerya if you don't have it yet.
+  The code is <strong>PRODUCTHUNT</strong>, and it's 50% off in every country, at your local
+  price.</p>
+</div>
+<div id="ended" hidden>
+  <h1>The Product Hunt offer has ended</h1>
+  <p>Thanks for coming by. Gallerya is free to try with your first 200 items, then $4.99 once.</p>
+  <p class="ctas" style="justify-content:flex-start;margin:26px 0">
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6812938130?pt=129467971&amp;ct=producthunt&amp;mt=8">Get it on the App Store</a>
+  </p>
+</div>
+<script>
+// 00:00 Pacific Daylight Time on Tuesday 27 October 2026, when the code expires.
+if (Date.now() >= Date.parse("2026-10-27T07:00:00Z")) {
+  document.getElementById("offer").hidden = true;
+  document.getElementById("ended").hidden = false;
+}
+</script>

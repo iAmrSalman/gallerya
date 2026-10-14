@@ -10,11 +10,14 @@ layout: null
   from the things Jekyll also counts as pages: robots.txt, this file, and an assets/css/style.css
   that the bundled theme contributes and nothing links to. Filtering on the address rather than on
   a list of names means a new page is included and a new generated file still is not.
+
+  A page can opt out with `sitemap: false`, as the short-lived offer pages do: they are for the
+  people sent to them, not for search.
 {%- endcomment -%}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.pages -%}
 {%- assign tail = p.url | slice: -1 -%}
-{%- if tail == '/' %}
+{%- if tail == '/' and p.sitemap != false %}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>

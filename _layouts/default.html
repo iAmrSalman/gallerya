@@ -23,7 +23,7 @@
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ page_description }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{{ page.robots | default: 'index, follow, max-image-preview:large' }}">
 {%- if site.google_site_verification %}
 <meta name="google-site-verification" content="{{ site.google_site_verification }}">
 {%- endif %}
