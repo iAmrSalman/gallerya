@@ -1,0 +1,37 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  The blog's RSS 2.0 feed, written by hand because the site runs with `plugins: []`. Each item
+  carries the full post, with links made absolute so they work in a feed reader.
+{%- endcomment %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Gallerya blog</title>
+    <link>{{ '/blog/' | absolute_url }}</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    <description>Notes on keeping your own photos: backups, drives, sync and privacy, from the maker of Gallerya.</description>
+    <language>en</language>
+    {%- if site.posts.size > 0 %}
+    <lastBuildDate>{{ site.posts.first.last_modified_at | default: site.posts.first.date | date_to_rfc822 }}</lastBuildDate>
+    {%- endif %}
+    <image>
+      <url>{{ '/assets/icon-180.png' | absolute_url }}</url>
+      <title>Gallerya blog</title>
+      <link>{{ '/blog/' | absolute_url }}</link>
+    </image>
+    {%- assign absolute_href = 'href="' | append: site.url | append: '/' -%}
+    {%- for post in site.posts limit: 20 %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <dc:creator>{{ site.author | xml_escape }}</dc:creator>
+      <description>{{ post.content | replace: 'href="/', absolute_href | xml_escape }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

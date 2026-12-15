@@ -1,0 +1,24 @@
+---
+layout: default
+title: Guides to backing up iPhone photos without iCloud
+seo_title: "Guides: back up iPhone photos without iCloud · Gallerya"
+crumb: Guides
+section: guides
+description: >-
+  Guides to backing up iPhone photos to a USB-C drive with no computer, leaving iCloud without losing originals, drive formats, and what verified means.
+---
+<div class="column"><article class="prose">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Gallerya</a></nav>
+  <h1>Guides</h1>
+  <p class="lede">How to keep your own photos: on a drive you can hold, in a form that lasts, without paying rent for them. These are written to be useful whether or not you ever use Gallerya.</p>
+  <ul class="index">
+  {%- assign guides = site.guides | sort: 'order' -%}
+  {%- for g in guides %}
+    <li>
+      <a href="{{ g.url | relative_url }}"><h2>{{ g.title }}</h2></a>
+      <p>{{ g.description }}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+  <p class="note">Dated posts, on why things work the way they do, are on the <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
+</article></div>

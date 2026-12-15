@@ -1,0 +1,24 @@
+---
+layout: default
+title: The Gallerya blog
+seo_title: "Blog: backups, sync and photo privacy, explained · Gallerya"
+crumb: Blog
+section: blog
+description: >-
+  Notes on keeping your own photos: why sync is not a backup, the 3-2-1 rule for a phone, and what
+  a local backup with no account means for your privacy.
+---
+<div class="column"><article class="prose">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Gallerya</a></nav>
+  <h1>Blog</h1>
+  <p class="lede">Why backups work the way they do, in plain words. Step-by-step how-tos are in the <a href="{{ '/guides/' | relative_url }}">guides</a>. Follow along with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+  <ul class="index">
+  {%- for post in site.posts %}
+    <li>
+      <span class="label"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %B %Y' }}</time></span>
+      <a href="{{ post.url | relative_url }}"><h2>{{ post.title }}</h2></a>
+      <p>{{ post.description }}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+</article></div>
