@@ -2,8 +2,10 @@
 layout: default
 layout_kind: prose
 description: >-
-  Gallerya's privacy policy. The app has no account, no analytics and no network access: your photos never leave your phone and the drive you own.
+  Gallerya's privacy policy: no account, no analytics, no server. Your photos go from your phone to a drive you own, and the three exceptions are listed.
 title: Privacy Policy
+seo_title: "Privacy policy: Data Not Collected · Gallerya"
+last_modified_at: 2026-10-08
 ---
 
 # Privacy Policy

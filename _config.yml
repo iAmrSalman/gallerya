@@ -2,16 +2,38 @@ url: https://getgallerya.com
 baseurl: ""
 lang: en
 
-# Paste the token Search Console shows for the "HTML tag" verification method — just the content
-# value, not the whole tag. This one was issued for the old iamrsalman.github.io/gallerya address;
-# now that the site has its own domain, a Search Console "Domain" property verified with a DNS TXT
-# record at the registrar is the simpler route, and covers www and every path.
+# Search Console. The token below is the "HTML tag" method's content value, issued for the old
+# iamrsalman.github.io/gallerya address, so it verifies nothing on getgallerya.com. The simpler
+# route is a "Domain" property verified with a DNS TXT record at the registrar, which covers www and
+# every path and needs nothing here. If you would rather use the HTML tag, add a URL-prefix
+# property for https://getgallerya.com/, choose "HTML tag", and paste just its content value here.
 google_site_verification: P5dJ1cfrVmn5m1UAlckmDKL45XYdViexvRZBAKJpRWY
 
 title: Gallerya
 tagline: Your photos, on a drive you own
-description: Back up the new photos and videos in your Photos library to a USB-C drive you own. No iCloud, no storage subscription, no account.
+description: Back up iPhone and iPad photos to a USB-C drive you own, with no computer, no iCloud and no account. Only what is new is copied, and every file is verified.
+author: Amr Salman
+twitter: GetGallerya
+
+# The App Store link every page builds its buttons from. `ct` is App Store Connect's campaign
+# token; each page sets its own (site, guides_…, blog_…), and the script at the foot of the
+# layout swaps in the visitor's own token when they arrived with one.
+app_store_id: "6812938130"
+app_store_url: https://apps.apple.com/app/apple-store/id6812938130?pt=129467971&mt=8
+
 # No theme: the layout in _layouts/default.html carries the app's own design language.
 plugins: []
-exclude: [README.md]
+exclude: [README.md, SEO-AUDIT.md]
 
+# Guides are evergreen how-tos, at /guides/<name>/. The blog is dated, at /blog/<title>/, and is
+# what feed.xml carries. Both use the article layout.
+collections:
+  guides:
+    output: true
+    permalink: /guides/:name/
+
+defaults:
+  - scope: { path: "", type: guides }
+    values: { layout: article, section: guides }
+  - scope: { path: "", type: posts }
+    values: { layout: article, section: blog, permalink: "/blog/:title/" }

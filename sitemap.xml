@@ -6,13 +6,20 @@ layout: null
   Built from the page list rather than hand-written, so adding a page cannot silently leave it out
   of the sitemap.
 
-  Only pages whose URL is a directory are listed. That is what distinguishes the three real pages
-  from the things Jekyll also counts as pages: robots.txt, this file, and an assets/css/style.css
-  that the bundled theme contributes and nothing links to. Filtering on the address rather than on
-  a list of names means a new page is included and a new generated file still is not.
+  Pages: only those whose URL is a directory are listed. That is what distinguishes the real pages
+  from the things Jekyll also counts as pages: robots.txt, feed.xml, this file, 404.html, and an
+  assets/css/style.css that GitHub Pages' bundled theme contributes and nothing links to.
+  Filtering on the address rather than on a list of names means a new page is included and a new
+  generated file still is not.
+
+  Then every guide and every blog post.
 
   A page can opt out with `sitemap: false`, as the short-lived offer pages do: they are for the
   people sent to them, not for search.
+
+  lastmod: a page's own `last_modified_at` when it has one, else a post's date, else the build
+  time. Google ignores lastmod on sites where it is always "now", so give a page
+  `last_modified_at` when its words change.
 {%- endcomment -%}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.pages -%}
@@ -20,9 +27,16 @@ layout: null
 {%- if tail == '/' and p.sitemap != false %}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>{% if p.url == '/' %}1.0{% else %}0.6{% endif %}</priority>
+    <lastmod>{{ p.last_modified_at | default: site.time | date_to_xmlschema }}</lastmod>
+  </url>
+{%- endif -%}
+{%- endfor -%}
+{%- assign articles = site.guides | concat: site.posts -%}
+{%- for a in articles -%}
+{%- if a.sitemap != false %}
+  <url>
+    <loc>{{ a.url | absolute_url }}</loc>
+    <lastmod>{{ a.last_modified_at | default: a.date | date_to_xmlschema }}</lastmod>
   </url>
 {%- endif -%}
 {%- endfor %}

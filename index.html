@@ -1,5 +1,7 @@
 ---
 layout: default
+seo_title: "Gallerya: back up iPhone photos to a USB-C drive, no iCloud"
+last_modified_at: 2026-12-16
 ---
 
 <!-- data-tint: which of the app's screens a section is about, and so which tint the background
@@ -106,7 +108,7 @@ layout: default
     </div>
     <div class="panel">
       <h3>Free up space, safely</h3>
-      <p><span class="dot good"></span>A green shield means the archive already holds it.<br><span class="dot warn"></span>An orange triangle means it is not backed up yet. Freeing space never means losing a photo.</p>
+      <p><span class="dot good"></span>A green shield means the archive already holds it.<br><span class="dot warn"></span>An orange triangle means it is not backed up yet. You see what is safe to delete before you delete it.</p>
     </div>
     <div class="panel">
       <h3>Works completely offline</h3>
@@ -241,8 +243,8 @@ layout: default
       </ul>
     </div>
     <div class="panel">
-      <span class="label">Monthly</span>
-      <div class="amount">$0.99 <span class="per">a month · Cleanup</span></div>
+      <span class="label">Cleanup, if you want it</span>
+      <div class="amount">$0.99 <span class="per">a month, or $7.99 a year</span></div>
       <ul>
         <li>Delete as much as you like from your phone</li>
         <li>Remove items from the drive to free space there</li>
@@ -251,7 +253,22 @@ layout: default
       </ul>
     </div>
   </div>
-  <p class="note">Free to try, and the free allowance is the real thing rather than a demo: the first 200 items and the first 50 cleanup deletions cost nothing, and whatever Gallerya copies stays on your drive whether or not you ever pay. Cleanup renews monthly until cancelled in your Apple Account settings.</p>
+  <p class="note">Free to try, and the free allowance is the real thing rather than a demo: the first 200 items and the first 50 cleanup deletions cost nothing, and whatever Gallerya copies stays on your drive whether or not you ever pay. Cleanup renews monthly or yearly until cancelled in your Apple Account settings.</p>
+</div></section>
+
+<section id="guides" data-tint="azure"><div class="wrap">
+  <span class="label">Guides</span>
+  <h2>Useful whether or not you use Gallerya.</h2>
+  <div class="grid two">
+    {%- assign guides = site.guides | sort: 'order' -%}
+    {%- for g in guides %}
+    <a class="panel guide" href="{{ g.url | relative_url }}">
+      <h3>{{ g.title }}</h3>
+      <p>{{ g.description }}</p>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="note">More on the <a href="{{ '/blog/' | relative_url }}">blog</a>: why <a href="{{ '/blog/sync-is-not-a-backup/' | relative_url }}">sync is not a backup</a>, <a href="{{ '/blog/3-2-1-backup-rule-for-iphone-photos/' | relative_url }}">the 3-2-1 rule for a phone</a>, and <a href="{{ '/blog/local-photo-backup-and-privacy/' | relative_url }}">what Data Not Collected means</a>.</p>
 </div></section>
 
 <section data-tint="azure"><div class="wrap column" style="text-align:center">
