@@ -333,6 +333,9 @@ article.prose table { width: 100%; border-collapse: collapse; margin: 8px 0 22px
 article.prose th, article.prose td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0;
   border-bottom: 1px solid var(--hairline); }
 article.prose th { color: var(--ink); font-weight: 600; }
+/* On a phone a wide table scrolls sideways rather than squeezing a column to one letter. */
+article.prose th, article.prose td { min-width: 5.5em; }
+article.prose th:first-child, article.prose td:first-child { min-width: 7.5em; }
 article.prose blockquote { margin: 0 0 14px; padding-left: 16px; border-left: 2px solid var(--hairline); color: var(--quiet); }
 article.prose .app-cta { justify-content: flex-start; margin-top: 20px; }
 article.prose aside.more { margin-top: 44px; border-top: 1px solid var(--hairline); padding-top: 8px; }

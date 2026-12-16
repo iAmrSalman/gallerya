@@ -17,13 +17,22 @@ keywords: [iPhone external drive format, exFAT vs APFS iPhone, FAT32 4GB limit, 
 A new drive comes formatted for whoever the maker expected to plug it in. An iPhone can use four
 formats, and not the fifth common one:
 
-| Format | iPhone writes it | Mac | Windows | Largest single file | Notes |
-|---|---|---|---|---|---|
-| **exFAT** | Yes | Yes | Yes | No practical limit | The one that works everywhere. Not journaled: unplugging mid-write can damage the file system, so stop the copy (on a computer, eject) before you pull it. |
-| **APFS** | Yes | Yes | Not without extra software | No practical limit | Apple's own. Journaled and robust. The right choice if the drive only ever meets Apple devices. |
-| **Mac OS Extended (HFS+)** | Yes | Yes | Not without extra software | No practical limit | Older Apple format. Works, but APFS is the modern one. |
-| **FAT32 (MS-DOS)** | Yes | Yes | Yes | **4 GB** | Many small flash drives ship with it. A file over 4 GB cannot be written at all. |
-| **NTFS** | **No** | Read only | Yes | — | The usual format for Windows drives. iOS cannot write to it, so it cannot be a backup destination. |
+| Format | iPhone writes it | Mac | Windows | Largest file |
+|---|---|---|---|---|
+| **exFAT** | Yes | Yes | Yes | No practical limit |
+| **APFS** | Yes | Yes | Needs extra software | No practical limit |
+| **Mac OS Extended (HFS+)** | Yes | Yes | Needs extra software | No practical limit |
+| **FAT32 (MS-DOS)** | Yes | Yes | Yes | **4 GB** |
+| **NTFS** | **No** | Read only | Yes | — |
+
+- **exFAT** is the one that works everywhere. It is not journaled: unplugging mid-write can damage
+  the file system, so stop the copy (on a computer, eject) before you pull it.
+- **APFS** is Apple's own, journaled and robust. The right choice if the drive only ever meets
+  Apple devices.
+- **Mac OS Extended** is the older Apple format. It works, but APFS is the modern one.
+- **FAT32** is what many small flash drives ship with. A file over 4 GB cannot be written at all.
+- **NTFS** is the usual format for Windows drives. iOS cannot write to it, so it cannot be a
+  backup destination.
 
 ### The FAT32 4 GB limit, in practice
 

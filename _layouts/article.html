@@ -7,11 +7,11 @@ layout: default
   to the other articles, so no article is a dead end.
 {%- endcomment -%}
 {%- if page.collection == 'posts' -%}
-  {%- assign section_name = 'Blog' -%}{%- assign section_url = '/blog/' -%}
+  {%- assign section_name = 'Blog' -%}{%- assign section_url = '/blog/' -%}{%- assign more_name = 'More from the blog' -%}
   {%- assign siblings = site.posts -%}{%- assign others = site.guides | sort: 'order' -%}{%- assign others_name = 'Guides' -%}
 {%- else -%}
-  {%- assign section_name = 'Guides' -%}{%- assign section_url = '/guides/' -%}
-  {%- assign siblings = site.guides | sort: 'order' -%}{%- assign others = site.posts -%}{%- assign others_name = 'From the blog' -%}
+  {%- assign section_name = 'Guides' -%}{%- assign section_url = '/guides/' -%}{%- assign more_name = 'More guides' -%}
+  {%- assign siblings = site.guides | sort: 'order' -%}{%- assign others = site.posts -%}{%- assign others_name = 'On the blog' -%}
 {%- endif -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 220 | at_least: 1 -%}
@@ -35,7 +35,7 @@ layout: default
 {{ content }}
 
   <aside class="more" aria-labelledby="more-heading">
-    <h2 id="more-heading">More {{ section_name | downcase }}</h2>
+    <h2 id="more-heading">{{ more_name }}</h2>
     <ul>
     {%- for a in siblings -%}{%- unless a.url == page.url %}
       <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a></li>
