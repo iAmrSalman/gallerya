@@ -538,13 +538,15 @@ header.hero h1 { font-size: clamp(2rem, 11cqw, 3.75rem); }
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
 }
 .feature.reverse > figure { order: -1; }
-.feature figure { margin: 0; text-align: center; }
-.feature figure img {
+/* The Memories page puts a screen in the hero where the home page has the animated device; it is
+   framed the same way as the screens further down. */
+.feature figure, header.hero figure { margin: 0; text-align: center; }
+.feature figure img, header.hero figure img {
   width: min(300px, 74vw); height: auto;
   border-radius: 30px; border: 1px solid var(--hairline);
   box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55);
 }
-.feature figcaption { color: var(--faint); font-size: 0.8125rem; margin-top: 14px; max-width: 30em; margin-inline: auto; }
+.feature figcaption, header.hero figcaption { color: var(--faint); font-size: 0.8125rem; margin-top: 14px; max-width: 30em; margin-inline: auto; }
 .feature .grid.two { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 22px; }
 .feature .grid.two .panel.wide { grid-column: 1 / -1; }
 .feature .panel { padding: 22px; }

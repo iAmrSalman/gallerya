@@ -1,0 +1,148 @@
+---
+layout: default
+title: Memories
+seo_title: "Memories: trips and On This Day from your own photo backup · Gallerya"
+crumb: Memories
+description: >-
+  Gallerya finds trips, days out, holidays, big days, a year's highlights and On this day in the
+  archive on your drive, worked out on your iPhone. Nothing is sent anywhere.
+last_modified_at: 2026-12-16
+---
+{%- comment -%}
+  Memories, new in 1.3.0. Every claim here is from the LocalCloud README, docs/USAGE.md,
+  docs/privacy.md, docs/ROADMAP.md (Known limitations of Memories) and ADR 0011 (photo labels).
+{%- endcomment -%}
+<header class="hero" data-tint="violet"><div class="wrap split">
+  <div>
+    <span class="label">New in Gallerya 1.3.0</span>
+    <h1>Memories, from a drive you own.</h1>
+    <p class="lede">Above the Archive's gallery, a row of cards: your trips day by day, days out, holidays, the big days at home, a year's highlights, and On this day. All of it is worked out on your iPhone, from your own archive. Nothing is sent anywhere.</p>
+    <p class="ctas">
+      <a class="cta" href="{{ site.app_store_url }}&amp;ct=site_memories">Get it on the App Store</a>
+      <a class="cta quiet" href="#how">How it is worked out</a>
+    </p>
+    <p class="note">For iPhone and iPad. Free to try: your first 200 items, then $4.99 once.</p>
+  </div>
+  <figure>
+    <img src="{{ '/assets/shots/memories.jpg' | relative_url }}" alt="The Archive tab with Memories above the photos: On this day, 15 December, from 2025, and the year's highlights for 2026"
+         width="620" height="1347" decoding="async" fetchpriority="high">
+    <figcaption>On this day, and the year so far, above the gallery.</figcaption>
+  </figure>
+</div></header>
+
+<section data-tint="violet"><div class="wrap">
+  <span class="label">What it finds</span>
+  <h2>Six kinds of memory.</h2>
+  <div class="grid">
+    <div class="panel">
+      <h3>Trips</h3>
+      <p>The times you were away from home, each with its city, its country and its dates. Open one to see it day by day: Day 1, Thursday, 14 May.</p>
+    </div>
+    <div class="panel">
+      <h3>Days out</h3>
+      <p>A single day somewhere at least 40 km from home, with ten or more photos taken there. Shorter than a trip, more than an afternoon.</p>
+    </div>
+    <div class="panel">
+      <h3>Holidays</h3>
+      <p>New Year and Christmas everywhere; Halloween, Thanksgiving, both Eids and Lunar New Year where they are kept, chosen by your phone's region and languages.</p>
+    </div>
+    <div class="panel">
+      <h3>Big days</h3>
+      <p>The days at home you photographed most, found in your own archive. Titled by the date, or by what the photos show.</p>
+    </div>
+    <div class="panel">
+      <h3>A year's highlights</h3>
+      <p>A sample of each year, favourites first, then an even share of every month, busiest days first. A sample, not a judgement.</p>
+    </div>
+    <div class="panel">
+      <h3>On this day</h3>
+      <p>Today's date in earlier years. The exact date: a day with no photos in earlier years has no card.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="how" data-tint="violet"><div class="wrap feature">
+  <div>
+    <span class="label">Found on your iPhone</span>
+    <h2>Worked out where the photos are.</h2>
+    <p>Memories come from when and where your photos were taken, read from the archive on your drive. Places are named from a list of world cities built into the app, from <a href="https://www.geonames.org">GeoNames</a>, so no location is looked up online or sent anywhere. The work happens on the phone, from the drive, and it does not need a signal.</p>
+    <div class="grid two">
+      <div class="panel">
+        <h3>Home is worked out too</h3>
+        <p>It is wherever most of your photographed days were spent over the surrounding year. A trip needs two days and eight photos at least 80 km from it. If you spend months somewhere else, a long stay can read as home.</p>
+      </div>
+      <div class="panel">
+        <h3>A day is the day where you were</h3>
+        <p>A photo's date is the date where it was taken, so a New Year's morning in Tokyo is 1 January, even on a phone set to New York.</p>
+      </div>
+    </div>
+  </div>
+  <figure>
+    <img src="{{ '/assets/shots/memory.jpg' | relative_url }}" alt="A trip to Lisbon, Portugal, 14 to 17 May 2026, opened day by day, four days and 12 items"
+         width="620" height="1347" loading="lazy" decoding="async">
+    <figcaption>A trip, day by day.</figcaption>
+  </figure>
+</div></section>
+
+<section data-tint="violet"><div class="wrap">
+  <span class="label">Named from the photos</span>
+  <h2>“Beach day”, never a name.</h2>
+  <div class="grid two">
+    <div class="panel">
+      <h3>A short list of things, looked for on the phone</h3>
+      <p>Big days and days out can be named after what their photos show: “Beach day”, “By the sea”, “Snow day”, “Day with the dog”. Gallerya looks at the small previews on your drive with Apple’s image recognition, which is built into iOS and runs on your phone. It looks for a dozen things — a beach, the sea, snow, mountains, a pool, a dog, a cat, food, a birthday cake, a wedding, a concert, fireworks — and nothing else.</p>
+    </div>
+    <div class="panel">
+      <h3>Never anything about people</h3>
+      <p>The list is an allow-list, so everything not on it is left out, and some of it on purpose: nothing about a person, an age or a relationship, and nothing about religion or health. “A wedding” is the event, not whose. A day is named only when enough of its photos agree, and the memory’s page says the name is a guess.</p>
+    </div>
+    <div class="panel">
+      <h3>Kept on your phone, and easy to turn off</h3>
+      <p>Only a short score for each of the dozen things is kept, on your device. Turn off <em>Name days from photos</em> in Settings › Memories and all of it is deleted. Holidays keep their names and trips their places either way.</p>
+    </div>
+    <div class="panel">
+      <h3>Only while you can see it</h3>
+      <p>It runs with the drive attached and the app open, waits in Low Power Mode or while the phone is hot, and gives way to a backup.</p>
+    </div>
+  </div>
+</div></section>
+
+<section data-tint="violet"><div class="wrap feature reverse">
+  <div>
+    <span class="label">The On This Day widget</span>
+    <h2>Earlier years, on your Home Screen.</h2>
+    <p>Small, medium and large. It shows photos from this date in earlier years, from your archive, changes at midnight, and works with the drive unplugged for a week after you last opened the app. Tap it with the drive connected to open that day’s memory.</p>
+    <p>To show photos with the drive unplugged, Gallerya keeps a few small thumbnails of the coming week’s photos on your phone, in a folder only the app and its widget can read. They are left out of iCloud Backup and replaced as the days go by.</p>
+    <div class="panel" style="margin-top:22px">
+      <h3>Share a memory as a card</h3>
+      <p>One picture, drawn on your phone: the memory’s title, its dates and up to four of its photos. Turn off <em>Show place names</em> and no place appears on it at all, not even in the title: a trip to Lisbon becomes “A trip”. The picture carries no location or other metadata, and goes nowhere until you choose where in the share sheet.</p>
+    </div>
+  </div>
+  <figure>
+    <img src="{{ '/assets/shots/widget.jpg' | relative_url }}" alt="The On This Day widget on the Home Screen: 15 December, one year ago, with three photos from 2025"
+         width="620" height="1347" loading="lazy" decoding="async">
+    <figcaption>The On This Day widget on the Home Screen.</figcaption>
+  </figure>
+</div></section>
+
+<section data-tint="violet"><div class="wrap column">
+  <span class="label">To be straight about it</span>
+  <h2>What Memories cannot do.</h2>
+  <div class="panel">
+    <ul class="limits">
+      <li><strong>No people.</strong> iOS gives apps no faces and no Photos memories, so neither can be found or archived. That is the one thing a drive keeps less of than iCloud.</li>
+      <li><strong>Names only name.</strong> A label can name a day; it does not make memories of its own, so there is no “every beach day” and no memories of a pet.</li>
+      <li><strong>Home is a guess.</strong> If you photograph little at home, or live in two places, a trip can read as home or home as a trip.</li>
+      <li><strong>Memories show what the drive holds.</strong> A photo that has not been backed up is not in one yet.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section data-tint="violet"><div class="wrap column" style="text-align:center">
+  <h2>Your photos, and the days they were.</h2>
+  <p>Worked out from the archive you already have, on the phone in your hand. No account, nothing uploaded.</p>
+  <p class="ctas" style="margin-top:22px">
+    <a class="cta" href="{{ site.app_store_url }}&amp;ct=site_memories">Get it on the App Store</a>
+    <a class="cta quiet" href="{{ '/privacy/' | relative_url }}">What stays on your phone</a>
+  </p>
+</div></section>
