@@ -19,7 +19,7 @@ formats, and not the fifth common one:
 
 | Format | iPhone writes it | Mac | Windows | Largest single file | Notes |
 |---|---|---|---|---|---|
-| **exFAT** | Yes | Yes | Yes | No practical limit | The one that works everywhere. Not journaled: unplugging mid-write can damage the file system, so eject or stop before you pull it. |
+| **exFAT** | Yes | Yes | Yes | No practical limit | The one that works everywhere. Not journaled: unplugging mid-write can damage the file system, so stop the copy (on a computer, eject) before you pull it. |
 | **APFS** | Yes | Yes | Not without extra software | No practical limit | Apple's own. Journaled and robust. The right choice if the drive only ever meets Apple devices. |
 | **Mac OS Extended (HFS+)** | Yes | Yes | Not without extra software | No practical limit | Older Apple format. Works, but APFS is the modern one. |
 | **FAT32 (MS-DOS)** | Yes | Yes | Yes | **4 GB** | Many small flash drives ship with it. A file over 4 GB cannot be written at all. |
@@ -28,7 +28,7 @@ formats, and not the fifth common one:
 ### The FAT32 4 GB limit, in practice
 
 Photos are nowhere near 4 GB. Video is: a minute of 4K at 60 frames a second is roughly 400 MB, so
-a ten-minute clip passes the limit. On FAT32 that video fails to copy while everything else
+a clip of about eleven minutes reaches the limit. On FAT32 that video fails to copy while everything else
 succeeds, which is exactly the kind of gap you do not notice until you need the file. Reformat as
 exFAT or APFS before the first backup.
 
@@ -63,8 +63,7 @@ Roughly:
   spin up. Expect trouble without external power.
 
 When a drive asks for too much, iOS may say the accessory needs too much power, or the drive may
-simply disappear from Files part-way through a copy. Low battery and Low Power Mode make it more
-likely.
+simply disappear from Files part-way through a copy.
 
 ### The fix: a hub with power
 
@@ -98,8 +97,6 @@ on its own. A thousand photos can take longer than their size suggests.
 - **Free space shows wrong, or not at all.** iOS asks a drive for its free space in a few different
   ways, and not every file system answers all of them. It is a reporting gap, not a fault in the
   drive.
-- **It worked yesterday and not today.** Often power: a lower battery than yesterday, or Low Power
-  Mode on.
 
 ## Where Gallerya fits
 

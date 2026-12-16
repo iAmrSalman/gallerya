@@ -16,7 +16,7 @@ keywords: [stop paying for iCloud, what happens if I stop paying for iCloud, bac
 The plans are not expensive month to month, which is why people keep paying. In the US, iCloud+
 is $0.99 a month for 50 GB, $2.99 for 200 GB and $9.99 for 2 TB, according to [Apple's price
 list](https://support.apple.com/en-us/108047) as of December 2026. The 2 TB plan is $119.88 a year,
-every year, for photos most people take once and rarely open again.
+every year.
 
 You can stop. The work is in getting your originals out first, and in doing the steps in an
 order that never leaves a photo with no copy.
@@ -47,16 +47,19 @@ means that, for a large library, **many of your originals exist in one place:
 Apple's servers.** The photos look as if they are on your phone. Open one with no signal and it
 is soft, or it shows a spinner.
 
-So "I'll just turn iCloud Photos off" is the step that loses photos. When you turn it off, iOS asks
-whether to download your photos and videos or remove them from the phone. If the library is
-larger than the phone's free space, downloading everything back cannot finish, and removing them
-leaves you with whatever copies were already local.
+So "I'll just turn iCloud Photos off" is the step to leave until last. When you turn it off, iOS
+asks whether to download your photos and videos or remove them from the phone. If the library is
+larger than the phone's free space, downloading everything back cannot finish. If you remove
+them, the phone keeps only what was fully downloaded, and the rest exists only in iCloud, in the
+account you are about to stop paying for.
 
 ### How to tell whether it applies to you
 
 1. Open **Settings › Photos** and see which of the two options is ticked.
-2. Compare the size of your library with your phone's free space. **Settings › General › iPhone
-   Storage** shows both: Photos near the top, and the space used at the top of the screen.
+2. Compare the size of your library with your phone's free space. **Settings › your name ›
+   iCloud** shows how much your photos take in iCloud, which is the whole library. **Settings ›
+   General › iPhone Storage** shows the phone's free space. With Optimize on, the Photos figure
+   there is only what is on the phone, so use the iCloud one.
 
 If Optimize is on and your library is larger than the free space, your originals cannot all come
 back to the phone. They have to go somewhere else: a computer, or a drive.
@@ -79,15 +82,16 @@ been checked.**
    sync, not a backup ([why that distinction matters](/blog/sync-is-not-a-backup/)). Delete only
    what your drive verifiably holds.
 5. **Empty Recently Deleted.** Photos keeps deleted items there for 30 days, and they still count
-   against your storage. Photos › Albums › Recently Deleted › Delete All, when you are sure.
+   against your storage. In Photos, open Recently Deleted, under Utilities, and delete them all
+   when you are sure.
 6. **Turn iCloud Photos off.** Settings › Photos. If you want local copies of what you kept, choose
    to download them, and only if they fit.
 7. **Downgrade the plan last.** In Settings, tap your name, then iCloud, and change the storage
    plan there. Doing it last means there is no point at which your only copy is
    in an account that has just shrunk.
 
-Do steps 6 and 7 only after step 2 comes back clean. Done in the other order, an Optimize library
-can lose its originals.
+Do steps 6 and 7 only after step 2 comes back clean. Done the other way round, with Optimize on,
+your only full-size copies can end up in an account you have just shrunk.
 
 ## What you give up
 

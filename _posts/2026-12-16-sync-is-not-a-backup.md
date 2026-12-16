@@ -40,8 +40,8 @@ A backup is a copy that a mistake on the phone cannot reach. It has three proper
 - **It survives the account.** A locked account, a forgotten password, a lapsed payment or a
   service that changes its terms do not take it with them.
 
-A drive in a drawer has all three. So does a second cloud service you copy to on purpose. A
-synced library has none of them, which is not a fault: it was never meant to.
+A drive in a drawer has all three. So, mostly, does a second cloud service you copy to on
+purpose, though it has an account of its own. A synced library has none of them, which is not a fault: it was never meant to.
 
 ## You can have both
 

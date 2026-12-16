@@ -16,7 +16,7 @@ keywords: [verified backup, checksum, SHA-256, how to check a backup is complete
 ## Copied is not the same as correct
 
 Most copies are fine. The ones that are not rarely announce it. A cable that drops out for a
-moment, a cheap flash drive with failing memory cells, a drive that is quietly fuller than it
+moment, a cheap flash drive with failing memory cells, a drive that is quietly smaller than it
 claims, a phone that runs out of battery in the middle of a large video: each can leave a file
 that has the right name and roughly the right size and does not open, or opens with a grey band
 across it.
@@ -26,8 +26,7 @@ the phone's copy is gone.
 
 ## A checksum is a fingerprint of the file
 
-A checksum is a short value worked out from every byte of a file. The one most backup tools use
-now is **SHA-256**, which produces 64 characters, like this:
+A checksum is a short value worked out from every byte of a file. A common one is **SHA-256**, which produces 64 characters, like this:
 
 ```
 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
@@ -101,8 +100,8 @@ To be straight about it:
 
 ## Where Gallerya fits
 
-Gallerya hashes every file with SHA-256 while it streams to the drive, checks its size afterwards,
-and adds nothing to its catalog until both pass. The catalog is a plain-text file on the drive, so
+Gallerya records each file's SHA-256 from the bytes as they stream to the drive, checks the file's
+size afterwards, and adds nothing to its catalog until that check passes. The catalog is a plain-text file on the drive, so
 the checksums travel with the photos. Verify Archive, in the app's settings, re-reads every file
 and compares it with the catalog; it reports as it goes and can be stopped and resumed. Before
 Cleanup deletes anything from your phone it re-reads the copies of what you selected, by default,

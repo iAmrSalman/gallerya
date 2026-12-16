@@ -22,7 +22,8 @@ keywords: [back up iPhone photos to external drive without computer, iPhone phot
   to it. [Drive formats and power](/guides/iphone-external-drive-format-and-power/) covers this,
   and what to do when a drive keeps disconnecting.
 - **Enough space.** At least the size of your library, plus room for the next year of photos.
-  Settings › General › iPhone Storage shows how much Photos uses.
+  If you use iCloud Photos, Settings › your name › iCloud shows the library's full size; with
+  Optimize iPhone Storage on, the figure in iPhone Storage is only what is on the phone.
 
 Plug the drive in and open the **Files** app. Under **Browse › Locations** you should see the drive
 by name. If it is not there, iOS cannot see it, and no app can either: try another cable or port,
@@ -70,7 +71,7 @@ The drive sets the pace, and so does the port:
 | | Typical write speed | 50 GB takes about |
 |---|---|---|
 | Inexpensive USB-C flash drive | 10–30 MB/s | 30–85 minutes |
-| A decent USB-C SSD | 200 MB/s or more | 5 minutes, if the port keeps up |
+| A decent USB-C SSD | 200 MB/s or more | About 5 minutes of writing at best; a library of small photos takes longer |
 
 The port matters on an iPhone. The Pro models from iPhone 15 Pro on support USB 3 speeds with a USB
 3 cable; the other models have run at USB 2 speed, which is at most 60 MB/s in theory and less in

@@ -4,7 +4,7 @@ seo_title: "The 3-2-1 backup rule for iPhone photos · Gallerya"
 description: >-
   Three copies, two kinds of storage, one somewhere else: what the 3-2-1 rule means for iPhone photos, why one drive is one copy, and setups that meet it.
 summary: >-
-  The oldest rule in backups fits in one line: three copies, on two kinds of storage, with one
+  The standard rule in backups fits in one line: three copies, on two kinds of storage, with one
   somewhere else. Here is what it means when the library lives on a phone.
 last_modified_at: 2026-12-16
 keywords: [3-2-1 backup rule, 3-2-1 backup iPhone photos, how many backups of photos, off-site backup photos, one drive is one copy]
@@ -16,8 +16,7 @@ keywords: [3-2-1 backup rule, 3-2-1 backup iPhone photos, how many backups of ph
 - **2 kinds of storage**, so one failure of one kind does not take everything.
 - **1 copy somewhere else**, so one fire, flood, burglary or lost bag does not either.
 
-It comes from professional backup practice and has outlasted every technology it was written for,
-because it is not about technology. It is about how many separate things have to go wrong at once
+It has outlasted the technology it was written for, because it is not about technology. It is about how many separate things have to go wrong at once
 before you lose a photo.
 
 ## Counting copies honestly
@@ -40,8 +39,9 @@ without noticing.
 ## Setups that meet it
 
 **Phone, a drive at home, and a drive somewhere else.** The second drive lives at work, with
-family, or anywhere that is not your home. Swap them now and then, so the one away is never too
-old. Nothing to pay monthly. The cost is remembering to swap.
+family, or anywhere that is not your home. Refresh the one away now and then, for example by
+copying the backup folder across on a computer, so it is never too old. Nothing to pay monthly.
+The cost is remembering to do it.
 
 **Phone, a drive at home, and a cloud plan.** The cloud is the somewhere else. It can be a smaller
 plan than you would need for everything, kept for the photos you would least like to lose.

@@ -46,8 +46,9 @@ service has an account, and every account is a door:
   are analysed by nobody unless you choose to.
 
 A local backup removes the door rather than guarding it. The copy goes from your phone, down a
-cable, onto a drive you own. Nothing about it depends on being online, which also means it works
-in airplane mode, in a hotel with no Wi-Fi, or on a plane.
+cable, onto a drive you own. The copy itself needs no connection; only originals still in iCloud
+have to download first. Once they are on the phone, it works in airplane mode or in a hotel with
+no Wi-Fi.
 
 ## What it leaves to you
 
