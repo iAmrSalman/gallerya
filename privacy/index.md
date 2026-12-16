@@ -2,8 +2,7 @@
 layout: default
 layout_kind: prose
 description: >-
-  Gallerya's privacy policy: no account, no analytics, no server. Photos, places and Memories stay
-  on your phone and your drive, and the three exceptions are listed.
+  Gallerya's privacy policy: no account, no analytics, no server. Photos, places and Memories stay on your phone and drive, with three exceptions listed.
 title: Privacy Policy
 seo_title: "Privacy policy: Data Not Collected · Gallerya"
 last_modified_at: 2026-12-09
