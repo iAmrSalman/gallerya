@@ -12,8 +12,8 @@ last_modified_at: 2026-12-16
 faq:
   - q: The app says my drive is not connected.
     a: >-
-      iOS only reports a drive while it is mounted. Unplug and replug it, then pull down on the
-      Backup screen to refresh. Nothing is lost: Gallerya finds the existing archive and carries on.
+      iOS only reports a drive while it is mounted. Unplug it and plug it back in: Gallerya
+      reconnects on its own, finds the existing archive and carries on. Nothing is lost.
   - q: Which drives work?
     a: >-
       Any drive the Files app can write to: a USB-C flash drive, an SSD, or a card reader, formatted

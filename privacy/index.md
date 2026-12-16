@@ -33,7 +33,7 @@ Photos* in Settings. Nothing is deleted without you selecting it and confirming.
 - **Settings** — what to include in a backup, reminder preferences, cleanup thresholds.
 - **A record of what has been backed up** — filenames, dates, sizes, and content hashes, so a second
   backup can skip what the drive already holds, and, for a photo that has them, the place it was
-  taken and the camera make and model its file names, so the drive keeps them after the photo
+  taken and the camera make and model its file records, so the drive keeps them after the photo
   leaves your phone. Cleanup uses the camera to tell your own photos from saved images.
 - **Thumbnails** — small previews, written to your drive alongside the archive. If you add the
   On This Day widget, Gallerya also keeps a few small thumbnails of the coming week's photos on your
