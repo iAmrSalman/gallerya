@@ -1,0 +1,250 @@
+<!doctype html>
+<!--
+  The guide and blog thumbnails, drawn in the site's own language: the base, the app's three tints
+  as the same three glows, glass panels, New York for headlines. tools/thumbs/render.sh opens this
+  page once per article in headless Chrome and saves two pictures:
+    ?a=<slug>         the art alone, for the cards (assets/thumbs/<slug>.jpg)
+    ?a=<slug>&og=1    the art with the title, for link previews (assets/og/<slug>.jpg)
+  Every word drawn here comes from the article it illustrates.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --base: #09090e;
+  --ink: #fff;
+  --body: rgba(255,255,255,.84);
+  --quiet: rgba(255,255,255,.70);
+  --faint: rgba(255,255,255,.58);
+  --hair: rgba(255,255,255,.16);
+  --good: #33d98c; --warn: #ffb84d; --danger: #ff9e99;
+  --display: ui-serif, "New York", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--base); }
+.stage { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--base);
+  font-family: var(--sans); color: var(--body); -webkit-font-smoothing: antialiased; }
+
+/* The glows, as .aurora draws them, fixed to the frame. --x moves the top light over the art. */
+.glow { position: absolute; inset: 0; }
+.azure  { --core: 23,71,199;  --low: 76,36,153;  --accent: #8cc7ff; }
+.jade   { --core: 10,133,97;  --low: 15,61,133;  --accent: #4de09e; }
+.violet { --core: 107,51,184; --low: 26,51,140;  --accent: #c29eff; }
+.glow { background:
+  radial-gradient(760px 760px at var(--x, 50%) -12%, rgb(var(--core)) 0%, rgba(var(--core), .28) 50%, transparent 100%),
+  radial-gradient(700px 700px at 100% 92%, rgba(var(--low), .72) 0%, transparent 100%),
+  radial-gradient(280px 280px at var(--x, 50%) 0%, rgba(var(--core), .55) 0%, transparent 100%); }
+.og .glow { --x: 30%; }
+
+.g { background: rgba(255,255,255,.07); border: 1px solid var(--hair); border-radius: 28px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 40px 90px rgba(0,0,0,.45);
+  backdrop-filter: blur(24px) saturate(140%); }
+.marker { font: 600 13px/1 var(--sans); letter-spacing: .1167em; text-transform: uppercase; color: var(--quiet); }
+.serif { font-family: var(--display); font-weight: 700; color: var(--ink); }
+.mono { font-family: var(--mono); }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.good { background: var(--good); box-shadow: 0 0 12px rgba(51,217,140,.75); }
+.dot.warn { background: var(--warn); box-shadow: 0 0 12px rgba(255,184,77,.75); }
+.dot.danger { background: var(--danger); box-shadow: 0 0 12px rgba(255,158,153,.75); }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  font: 600 16px/1 var(--sans); color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid var(--hair); }
+
+/* A photo, as the app icon draws one: a dusk sky, a sun, two hills. */
+.ph { position: relative; overflow: hidden; border-radius: 14px; flex: none;
+  background: linear-gradient(180deg, #f7b26a 0%, #ec7f78 42%, #6a43b0 100%); }
+.ph::before { content: ""; position: absolute; width: 26%; aspect-ratio: 1; border-radius: 50%;
+  left: 62%; top: 22%; background: #ffe7a8; box-shadow: 0 0 24px rgba(255,231,168,.8); }
+.ph::after { content: ""; position: absolute; inset: 0; background: #1d1a3a;
+  clip-path: polygon(0 78%, 22% 52%, 42% 70%, 64% 44%, 100% 74%, 100% 100%, 0 100%); }
+.ph.sea { background: linear-gradient(180deg, #8fd3ff 0%, #4f8fe0 50%, #1c3f8f 100%); }
+.ph.sea::before { background: #fff6d6; left: 18%; }
+.ph.green { background: linear-gradient(180deg, #b9f0c9 0%, #4fc38c 48%, #10594a 100%); }
+.ph.green::before { left: 40%; top: 14%; }
+.ph.gone { filter: grayscale(.9) brightness(.55); opacity: .7; }
+
+/* The composition sits centred for a card, and to the right of the title for a link preview. */
+.comp { position: absolute; left: 50%; top: 50%; width: 700px; height: 500px; transform: translate(-50%, -50%); }
+.og .comp { left: 862px; transform: translate(-50%, -50%) scale(.74); }
+
+.text { display: none; }
+.og .text { display: block; position: absolute; left: 72px; top: 64px; width: 520px; bottom: 60px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand img { width: 56px; height: 56px; border-radius: 13px; }
+.brand span { font: 700 28px/1 var(--display); color: var(--ink); }
+.kicker { margin: 58px 0 16px; font: 600 17px/1 var(--sans); letter-spacing: .11em; text-transform: uppercase; color: var(--accent); }
+.title { font: 700 54px/1.07 var(--display); color: var(--ink); letter-spacing: -.015em; text-wrap: balance; margin: 0; }
+.site { position: absolute; bottom: 0; left: 0; font: 500 18px/1 var(--sans); color: var(--faint); }
+
+[data-art] { display: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="glow"></div>
+
+  <div class="text">
+    <div class="brand"><img src="../../assets/icon-180.png" alt=""><span>Gallerya</span></div>
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+    <span class="site">getgallerya.com</span>
+  </div>
+
+  <!-- 1. Leaving iCloud: the originals come down to a drive, in three steps. -->
+  <div class="comp" data-art="stop-paying-for-icloud-without-losing-photos">
+    <svg width="700" height="190" viewBox="0 0 700 190" style="position:absolute;left:0;top:0" fill="none">
+      <g transform="translate(70 22)">
+        <path d="M52 132h120a44 44 0 0 0 4-88 62 62 0 0 0-118-10A50 50 0 0 0 52 132z" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-linejoin="round" fill="rgba(255,255,255,.06)"/>
+      </g>
+      <path d="M300 92 C 380 60, 430 60, 492 92" stroke="var(--accent)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <path d="M478 76 L496 94 L474 104" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="g" style="position:absolute;left:520px;top:44px;width:150px;height:96px;border-radius:22px;display:grid;place-items:center">
+      <div style="width:88px;height:40px;border-radius:12px;background:linear-gradient(160deg,#3a3a46,#15151c);border:1px solid rgba(255,255,255,.2);position:relative">
+        <i style="position:absolute;right:-16px;top:12px;width:16px;height:16px;border-radius:4px;background:#9aa0ad"></i>
+      </div>
+    </div>
+    <div class="g" style="position:absolute;left:40px;right:40px;top:205px;padding:10px 30px">
+      <div style="display:flex;align-items:center;gap:22px;padding:18px 0;border-bottom:1px solid var(--hair)">
+        <span class="serif" style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(var(--core),.85);border:1px solid rgba(255,255,255,.25)">1</span>
+        <span style="font:600 26px var(--sans);color:var(--ink)">Copy the originals out</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;padding:18px 0;border-bottom:1px solid var(--hair)">
+        <span class="serif" style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(var(--core),.85);border:1px solid rgba(255,255,255,.25)">2</span>
+        <span style="font:600 26px var(--sans);color:var(--ink)">Check the copy</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;padding:18px 0">
+        <span class="serif" style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(var(--core),.85);border:1px solid rgba(255,255,255,.25)">3</span>
+        <span style="font:600 26px var(--sans);color:var(--ink)">Downgrade the plan last</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. USB-C, no computer: a phone, a cable, a drive. -->
+  <div class="comp" data-art="back-up-iphone-photos-to-usb-c-drive-without-computer">
+    <svg width="700" height="500" viewBox="0 0 700 500" style="position:absolute;left:0;top:0" fill="none">
+      <path d="M178 440 C 178 500, 300 470, 380 430 S 470 380, 520 372" stroke="#d9dbe3" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <div style="position:absolute;left:60px;top:0;width:236px;height:444px;border-radius:44px;padding:8px;background:linear-gradient(160deg,#2a2a33,#0d0d12 55%,#24242c);box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1)">
+      <div style="position:relative;height:100%;border-radius:37px;overflow:hidden;background:var(--base);background-image:radial-gradient(120% 70% at 42% -8%, rgb(var(--core)) 0%, rgba(var(--core),.22) 45%, transparent 100%);padding:50px 18px 0">
+        <i style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:999px;background:#000"></i>
+        <div class="serif" style="font-size:30px;margin-bottom:16px">Backup</div>
+        <div class="g" style="border-radius:20px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px"><span class="marker" style="font-size:10px">Backing up</span>
+            <span style="display:flex;gap:2px;align-items:flex-end;height:11px"><i style="width:3px;height:5px;background:var(--accent)"></i><i style="width:3px;height:11px;background:var(--accent)"></i><i style="width:3px;height:7px;background:var(--accent)"></i></span></div>
+          <div style="height:7px;border-radius:9px;background:rgba(255,255,255,.12);margin:16px 0 12px;overflow:hidden"><i style="display:block;height:100%;width:64%;border-radius:9px;background:linear-gradient(90deg,rgb(var(--core)),var(--accent));box-shadow:0 0 12px var(--accent)"></i></div>
+          <div class="mono" style="font-size:10.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">2026-09-12_141032_IMG_4821.HEIC</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:16px">
+          <div class="ph" style="aspect-ratio:1;border-radius:6px"></div><div class="ph sea" style="aspect-ratio:1;border-radius:6px"></div><div class="ph green" style="aspect-ratio:1;border-radius:6px"></div>
+          <div class="ph sea" style="aspect-ratio:1;border-radius:6px"></div><div class="ph green" style="aspect-ratio:1;border-radius:6px"></div><div class="ph" style="aspect-ratio:1;border-radius:6px"></div>
+          <div class="ph green" style="aspect-ratio:1;border-radius:6px"></div><div class="ph" style="aspect-ratio:1;border-radius:6px"></div><div class="ph sea" style="aspect-ratio:1;border-radius:6px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="g" style="position:absolute;left:500px;top:300px;width:180px;height:110px;border-radius:24px;display:grid;place-items:center">
+      <div style="width:110px;height:50px;border-radius:14px;background:linear-gradient(160deg,#3a3a46,#15151c);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;padding-left:14px">
+        <span class="dot good" style="width:8px;height:8px"></span>
+      </div>
+    </div>
+    <span class="marker" style="position:absolute;left:500px;width:180px;top:428px;text-align:center">USB-C drive</span>
+  </div>
+
+  <!-- 3. Drives: the five formats, and which an iPhone can write. -->
+  <div class="comp" data-art="iphone-external-drive-format-and-power">
+    <div class="g" style="position:absolute;left:60px;right:60px;top:10px;padding:26px 34px 14px">
+      <div class="marker" style="margin-bottom:8px">Drive format · iPhone writes it</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--hair)"><span style="font:600 27px var(--sans);color:var(--ink)">exFAT</span><span class="pill"><i class="dot good"></i>Yes, and Windows too</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--hair)"><span style="font:600 27px var(--sans);color:var(--ink)">APFS</span><span class="pill"><i class="dot good"></i>Yes</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--hair)"><span style="font:600 27px var(--sans);color:var(--ink)">Mac OS Extended</span><span class="pill"><i class="dot good"></i>Yes</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--hair)"><span style="font:600 27px var(--sans);color:var(--ink)">FAT32</span><span class="pill"><i class="dot warn"></i>No file over 4 GB</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 0"><span style="font:600 27px var(--sans);color:var(--ink)">NTFS</span><span class="pill"><i class="dot danger"></i>No</span></div>
+    </div>
+  </div>
+
+  <!-- 4. Verified: one photo, two fingerprints, the same 64 characters. -->
+  <div class="comp" data-art="what-verified-backup-means-checksums">
+    <div class="g" style="position:absolute;left:40px;right:40px;top:62px;padding:30px 34px">
+      <div style="display:flex;align-items:center;gap:22px">
+        <div class="ph green" style="width:104px;height:104px;border-radius:18px"></div>
+        <div>
+          <div class="mono" style="font-size:22px;color:var(--ink)">IMG_4821.HEIC</div>
+          <div class="marker" style="margin-top:12px">SHA-256</div>
+        </div>
+      </div>
+      <div style="margin-top:26px;display:grid;gap:12px">
+        <div style="display:flex;gap:18px;align-items:baseline"><span class="marker" style="width:96px">Phone</span><span class="mono" style="font-size:19px;color:var(--body)">9f86d081884c7d65…b0f00a08</span></div>
+        <div style="display:flex;gap:18px;align-items:baseline"><span class="marker" style="width:96px">Drive</span><span class="mono" style="font-size:19px;color:var(--body)">9f86d081884c7d65…b0f00a08</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--hair)">
+        <i class="dot good"></i><span class="marker" style="color:var(--good);font-size:15px">Verified</span><span style="font:500 20px var(--sans);color:var(--quiet);margin-left:auto">The copy is exact</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Sync: one delete reaches every device. The drive keeps its copy. -->
+  <div class="comp" data-art="sync-is-not-a-backup">
+    <div class="marker" style="position:absolute;left:40px;top:6px">Sync · delete once</div>
+    <div style="position:absolute;left:40px;right:40px;top:34px;display:flex;justify-content:space-between">
+      <div class="g" style="width:186px;padding:16px;border-radius:24px;text-align:center"><div class="ph gone" style="height:110px"></div><div style="font:600 19px var(--sans);color:var(--ink);margin-top:12px">iPhone</div><div style="font:600 15px var(--sans);color:var(--danger);margin-top:6px">Deleted</div></div>
+      <div class="g" style="width:186px;padding:16px;border-radius:24px;text-align:center"><div class="ph gone" style="height:110px"></div><div style="font:600 19px var(--sans);color:var(--ink);margin-top:12px">iCloud</div><div style="font:600 15px var(--sans);color:var(--danger);margin-top:6px">Deleted</div></div>
+      <div class="g" style="width:186px;padding:16px;border-radius:24px;text-align:center"><div class="ph gone" style="height:110px"></div><div style="font:600 19px var(--sans);color:var(--ink);margin-top:12px">Mac</div><div style="font:600 15px var(--sans);color:var(--danger);margin-top:6px">Deleted</div></div>
+    </div>
+    <div class="marker" style="position:absolute;left:40px;top:322px">Backup</div>
+    <div class="g" style="position:absolute;left:40px;right:40px;top:350px;padding:18px 22px;border-radius:24px;display:flex;align-items:center;gap:22px">
+      <div class="ph" style="width:110px;height:96px"></div>
+      <div><div style="font:600 22px var(--sans);color:var(--ink)">USB-C drive</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:10px"><i class="dot good"></i><span style="font:600 18px var(--sans);color:var(--good)">Still on the drive</span></div></div>
+    </div>
+  </div>
+
+  <!-- 6. 3-2-1: three copies, two kinds, one somewhere else. -->
+  <div class="comp" data-art="3-2-1-backup-rule-for-iphone-photos">
+    <svg width="700" height="500" style="position:absolute;left:0;top:0" fill="none"><path d="M140 205 H560" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="3 10" stroke-linecap="round"/></svg>
+    <div style="position:absolute;left:0;right:0;top:120px;display:flex;justify-content:space-around">
+      <div style="text-align:center;width:210px"><div class="g serif" style="width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:104px;line-height:1">3</div><div style="font:600 24px var(--sans);color:var(--ink);margin-top:24px">copies</div></div>
+      <div style="text-align:center;width:210px"><div class="g serif" style="width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:104px;line-height:1">2</div><div style="font:600 24px var(--sans);color:var(--ink);margin-top:24px">kinds of storage</div></div>
+      <div style="text-align:center;width:210px"><div class="g serif" style="width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:104px;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 2px var(--accent),0 0 40px rgba(var(--core),.9)">1</div><div style="font:600 24px var(--sans);color:var(--ink);margin-top:24px">somewhere else</div></div>
+    </div>
+  </div>
+
+  <!-- 7. Privacy: the App Store label, and why it is easy to believe. -->
+  <div class="comp" data-art="local-photo-backup-and-privacy">
+    <div class="g" style="position:absolute;left:70px;right:70px;top:30px;padding:40px 40px 34px;text-align:center">
+      <svg width="96" height="110" viewBox="0 0 96 110" fill="none" style="display:block;margin:0 auto 18px">
+        <path d="M48 6 L86 20 V52 C86 78 70 96 48 104 C26 96 10 78 10 52 V20 Z" fill="rgba(var(--core),.55)" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M31 55 L44 68 L67 43" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="serif" style="font-size:48px;line-height:1.05;letter-spacing:-.015em;white-space:nowrap">Data Not Collected</div>
+      <div class="marker" style="margin-top:16px">App Store privacy label</div>
+    </div>
+    <div style="position:absolute;left:0;right:0;top:398px;display:flex;justify-content:center;gap:14px">
+      <span class="pill">No account</span><span class="pill">No server</span><span class="pill">No upload</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const ARTICLES = {
+  "stop-paying-for-icloud-without-losing-photos": ["azure", "Leaving iCloud", "Stop paying for iCloud without losing your photos"],
+  "back-up-iphone-photos-to-usb-c-drive-without-computer": ["azure", "USB-C backup", "Back up iPhone photos to a USB-C drive, no computer"],
+  "iphone-external-drive-format-and-power": ["violet", "Drives", "Which drive works with an iPhone"],
+  "what-verified-backup-means-checksums": ["jade", "Verification", "What a “verified” backup means"],
+  "sync-is-not-a-backup": ["violet", "iCloud Photos", "Sync is not a backup"],
+  "3-2-1-backup-rule-for-iphone-photos": ["jade", "Backup basics", "The 3-2-1 rule, for the photos on your phone"],
+  "local-photo-backup-and-privacy": ["azure", "Privacy", "What “Data Not Collected” means"],
+};
+const q = new URLSearchParams(location.search);
+const slug = q.get("a");
+const [tint, kicker, title] = ARTICLES[slug];
+const stage = document.getElementById("stage");
+stage.classList.add(tint);
+if (q.has("og")) stage.classList.add("og");
+document.querySelector(`[data-art="${slug}"]`).style.display = "block";
+document.getElementById("kicker").textContent = kicker;
+document.getElementById("title").textContent = title;
+</script>
+</body>
+</html>

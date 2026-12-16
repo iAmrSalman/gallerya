@@ -268,15 +268,6 @@ header.hero p.lede { font-size: clamp(1.125rem, 2.2vw, 1.375rem); color: var(--b
 section { padding: clamp(40px, 7vw, 82px) 0; }
 .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(276px, 1fr)); }
 .grid .panel p:last-child { margin-bottom: 0; }
-/* The home page's guide cards are whole-card links: body-coloured text, the title underlined on
-   hover rather than the whole paragraph. */
-a.panel.guide { display: block; color: var(--body); }
-a.panel.guide h3 { color: var(--ink); }
-@media (hover: hover) {
-  a.panel.guide:hover { text-decoration: none; border-color: rgba(255, 255, 255, 0.24); }
-  a.panel.guide:hover h3 { text-decoration: underline; }
-}
-
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
 .dot.good { background: var(--good); box-shadow: 0 0 10px rgba(51, 217, 140, 0.7); }
 .dot.warn { background: var(--warn); box-shadow: 0 0 10px rgba(255, 184, 77, 0.7); }
@@ -315,38 +306,141 @@ article.prose li { margin-bottom: 8px; }
 article.prose strong { color: var(--ink); }
 article.prose { padding: 40px 0 72px; }
 
-/* Guides and blog posts: the same prose, plus what an article needs that a policy page does
-   not — a breadcrumb, a byline, steps, tables, code, and the links onward at the foot. */
+/* ── Guides and blog ──────────────────────────────────────────────────────────
+   Each article carries one of the app's three tints (front matter `tint`). data-tint hands it to
+   the light behind the page, as a section of the home page does; data-accent gives the page the
+   legible reading of the same hue for its small accents. */
+[data-accent="azure"]  { --accent: var(--azure-accent);  --accent-core: 23, 71, 199; }
+[data-accent="jade"]   { --accent: var(--jade-accent);   --accent-core: 10, 133, 97; }
+[data-accent="violet"] { --accent: var(--violet-accent); --accent-core: 107, 51, 184; }
+.label.accent { color: var(--accent); }
+
+.crumbs { font-size: 0.875rem; color: var(--faint); margin-bottom: clamp(22px, 4vw, 40px); }
+.crumbs a { color: var(--quiet); }
+
+/* The header: title beside the article's own picture, stacked on a phone with the title first. */
+.article-hero { padding: clamp(28px, 5vw, 64px) 0 clamp(24px, 4vw, 44px); }
+.article-hero .split { display: grid; gap: clamp(28px, 4.5vw, 60px); align-items: center;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+.article-hero h1 { font-size: clamp(2.125rem, 4.4vw, 3.375rem); margin-bottom: 18px; }
+.article-hero .lede { font-size: clamp(1.0625rem, 1.7vw, 1.25rem); color: var(--ink); opacity: 0.9; max-width: 34em; }
+.article-hero .byline { font-size: 0.875rem; color: var(--faint); margin: 20px 0 0; font-variant-numeric: tabular-nums; }
+.hero-art { margin: 0; border-radius: var(--radius); border: 1px solid var(--hairline);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55), 0 0 90px -30px rgba(var(--accent-core), 0.9); }
+.hero-art img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) - 1px); }
+@media (max-width: 860px) {
+  .article-hero .split { grid-template-columns: 1fr; }
+}
+
+/* Reading progress: the app's progress track, along the top of the window, tied to the scroll. */
+.read-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block; position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 20;
+    background: linear-gradient(90deg, rgb(var(--accent-core)), var(--accent));
+    box-shadow: 0 0 10px var(--accent);
+    transform-origin: 0 50%;
+    animation: read-progress linear both; animation-timeline: scroll(root);
+  }
+}
+@keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* The prose itself. */
 article.prose h3 { margin-top: 26px; }
-article.prose ol { padding-left: 24px; }
-article.prose p.lede { font-size: 1.1875rem; color: var(--ink); opacity: 0.92; }
-article.prose .crumbs { font-size: 0.875rem; color: var(--faint); margin-bottom: 18px; }
-article.prose .crumbs a { color: var(--quiet); }
-article.prose .byline { font-size: 0.875rem; color: var(--faint); margin-bottom: 26px; }
+.article article.prose { padding-top: 8px; }
+.article article.prose h2 { position: relative; margin-top: 56px; padding-top: 22px; }
+.article article.prose h2::before { content: ""; position: absolute; top: 0; left: 0; width: 44px; height: 3px;
+  border-radius: 3px; background: linear-gradient(90deg, rgb(var(--accent-core)), var(--accent)); }
+article.prose ul { list-style: none; padding-left: 22px; }
+article.prose ul > li { position: relative; }
+article.prose ul > li::before { content: ""; position: absolute; left: -18px; top: 0.68em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent, var(--quiet)); }
+/* Numbered steps, as the home page draws them: the number in a ring. */
+article.prose ol { counter-reset: step; list-style: none; padding-left: 0; }
+article.prose ol > li { counter-increment: step; position: relative; padding-left: 2.75rem; margin-bottom: 14px; min-height: 2rem; }
+article.prose ol > li::before {
+  content: counter(step); position: absolute; left: 0; top: -0.1em;
+  width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+  font: 600 0.9375rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink);
+  background: rgba(var(--accent-core, 255, 255, 255), 0.35); border: 1px solid rgba(255, 255, 255, 0.18);
+}
 article.prose code { font: 0.9em ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink);
   background: var(--panel); border: 1px solid var(--hairline); border-radius: 6px; padding: 1px 5px; }
-article.prose pre { background: var(--panel); border: 1px solid var(--hairline); border-radius: 14px;
-  padding: 16px 18px; overflow-x: auto; font-size: 0.875rem; line-height: 1.5; }
+article.prose pre { background: rgba(0, 0, 0, 0.32); border: 1px solid var(--hairline); border-radius: 16px;
+  padding: 18px 20px; overflow-x: auto; font-size: 0.875rem; line-height: 1.55; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); }
 article.prose pre code { background: none; border: 0; padding: 0; }
-article.prose table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 0.9375rem;
-  display: block; overflow-x: auto; }
-article.prose th, article.prose td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0;
-  border-bottom: 1px solid var(--hairline); }
-article.prose th { color: var(--ink); font-weight: 600; }
-/* On a phone a wide table scrolls sideways rather than squeezing a column to one letter. */
-article.prose th, article.prose td { min-width: 5.5em; }
+/* Tables sit on glass, and on a phone scroll sideways rather than squeezing a column to one letter. */
+article.prose table { width: 100%; border-collapse: collapse; margin: 10px 0 24px; font-size: 0.9375rem;
+  display: block; overflow-x: auto; background: var(--panel); border: 1px solid var(--hairline);
+  border-radius: 18px; padding: 6px 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+article.prose th, article.prose td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--hairline); min-width: 5.5em; }
+article.prose tr:last-child td { border-bottom: 0; }
+article.prose th { color: var(--ink); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.04em; }
 article.prose th:first-child, article.prose td:first-child { min-width: 7.5em; }
-article.prose blockquote { margin: 0 0 14px; padding-left: 16px; border-left: 2px solid var(--hairline); color: var(--quiet); }
-article.prose .app-cta { justify-content: flex-start; margin-top: 20px; }
-article.prose aside.more { margin-top: 44px; border-top: 1px solid var(--hairline); padding-top: 8px; }
-article.prose aside.more h2 { font-size: 1.125rem; font-family: var(--sans); margin-top: 22px; }
-article.prose aside.more ul { list-style: none; padding-left: 0; }
-article.prose ul.index { list-style: none; padding-left: 0; margin-top: 30px; }
-article.prose ul.index li { margin-bottom: 30px; }
-article.prose ul.index h2 { font-size: 1.375rem; margin: 0 0 6px; }
-article.prose ul.index a:hover { text-decoration: none; }
-article.prose ul.index a:hover h2 { text-decoration: underline; }
-article.prose ul.index p { margin: 0; }
+article.prose blockquote { margin: 0 0 16px; padding: 14px 18px; border-radius: 14px; color: var(--body);
+  background: var(--panel); border: 1px solid var(--hairline); border-left: 3px solid var(--accent, var(--hairline)); }
+article.prose a { text-decoration: underline; text-decoration-color: rgba(148, 201, 255, 0.35); text-underline-offset: 3px; }
+
+/* In this guide: the article's own headings, as a quiet list of links. */
+.toc { margin: 4px 0 34px; padding: 20px 24px 8px; border-radius: 20px; background: var(--panel);
+  border: 1px solid var(--hairline); }
+.toc .label { margin-bottom: 10px; }
+article.prose .toc ol { margin: 0; }
+article.prose .toc ol > li { margin-bottom: 10px; padding-left: 2.25rem; min-height: 1.6rem; }
+article.prose .toc ol > li::before { width: 1.6rem; height: 1.6rem; font-size: 0.75rem; top: 0; background: rgba(255, 255, 255, 0.05); }
+article.prose .toc a { color: var(--body); text-decoration: none; }
+@media (hover: hover) { article.prose .toc a:hover { color: var(--ink); text-decoration: underline; } }
+
+/* Where Gallerya fits: the one mention of the app, set apart on glass with its icon. */
+article.prose .fits { margin-top: 56px; position: relative; padding: 30px 30px 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 80px -30px rgba(var(--accent-core), 0.9); }
+article.prose .fits h2 { margin-top: 0; padding-top: 0; font-size: 1.5rem; }
+article.prose .fits h2::before { display: none; }
+.fits-icon { width: 56px; height: 56px; border-radius: 13px; display: block; margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+article.prose .app-cta { justify-content: flex-start; margin-top: 22px; }
+article.prose .app-cta a, .cta { text-decoration: none; }
+
+/* ── Cards: a guide or post with its thumbnail ─────────────────────────────── */
+.cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+a.card { display: flex; flex-direction: column; padding: 0; overflow: hidden; color: var(--body); }
+a.card .card-thumb { display: block; aspect-ratio: 1200 / 630; overflow: hidden; border-bottom: 1px solid var(--hairline); }
+a.card .card-thumb img { display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform var(--spring-hero-settle) var(--spring-hero); }
+a.card .card-body { display: block; padding: 20px 22px 24px; }
+a.card .card-kicker { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between;
+  font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.1167em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+a.card .card-meta { color: var(--faint); letter-spacing: 0.04em; text-transform: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+a.card .card-title { font-family: var(--display); font-size: 1.3125rem; line-height: 1.22; letter-spacing: -0.005em;
+  font-weight: 700; color: var(--ink); margin: 0 0 8px; text-wrap: balance; }
+a.card .card-text { display: block; font-size: 0.9375rem; color: var(--quiet); line-height: 1.55; }
+@media (hover: hover) {
+  a.card:hover { text-decoration: none; }
+  a.card:hover .card-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.card:hover .card-thumb img { transform: scale(1.035); }
+}
+/* Four guides on the home page: two by two rather than three and one left over. */
+#guides .cards { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
+/* The first card on an index page: wide, picture beside the words. */
+@media (min-width: 760px) {
+  a.card.feature-card { grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
+  a.card.feature-card .card-thumb { flex: 0 0 56%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--hairline); }
+  a.card.feature-card .card-body { align-self: center; padding: 34px 36px; }
+  a.card.feature-card .card-title { font-size: clamp(1.625rem, 2.6vw, 2.125rem); line-height: 1.12; }
+  a.card.feature-card .card-text { font-size: 1.0625rem; }
+}
+
+/* Index pages and the foot of every article. */
+.index-hero { padding: clamp(28px, 5vw, 64px) 0 clamp(26px, 4vw, 44px); }
+.index-hero h1 { max-width: 14em; }
+.index-hero .lede { font-size: clamp(1.0625rem, 1.8vw, 1.25rem); max-width: 36em; }
+.listing { padding-bottom: 72px; }
+.listing-note { margin-top: 28px; }
+aside.more { padding: 24px 0 80px; }
+aside.more h2.label { font: 600 0.75rem/1 var(--sans); margin: 40px 0 16px; letter-spacing: 0.1167em; }
 
 /* Five links on a phone: tighter, so the bar stays one line at 320 points. */
 @media (max-width: 430px) {

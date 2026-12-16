@@ -10,6 +10,8 @@ date: 2026-12-16
 last_modified_at: 2026-12-16
 order: 2
 keywords: [back up iPhone photos to external drive without computer, iPhone photos to flash drive, back up iPhone to USB-C drive, backup iPhone photos to SSD, transfer photos from iPhone to flash drive without computer]
+tint: azure
+kicker: USB-C backup
 ---
 
 ## What you need

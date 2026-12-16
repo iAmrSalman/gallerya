@@ -11,6 +11,8 @@ date: 2026-12-16
 last_modified_at: 2026-12-16
 order: 4
 keywords: [verified backup, checksum, SHA-256, how to check a backup is complete, verify photo backup, shasum, certutil]
+tint: jade
+kicker: Verification
 ---
 
 ## Copied is not the same as correct

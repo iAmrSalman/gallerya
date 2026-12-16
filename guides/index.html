@@ -8,18 +8,21 @@ last_modified_at: 2026-12-16
 description: >-
   Guides to backing up iPhone photos to a USB-C drive with no computer, leaving iCloud without losing originals, drive formats, and what verified means.
 ---
-<div class="column"><article class="prose">
+<div class="listing" data-tint="azure" data-accent="azure">
+<header class="index-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Gallerya</a></nav>
-  <h1>Guides</h1>
-  <p class="lede">How to keep your own photos: on a drive you can hold, in a form that lasts, without paying rent for them. These are written to be useful whether or not you ever use Gallerya.</p>
-  <ul class="index">
+  <span class="label accent">Guides</span>
+  <h1>Keep your own photos.</h1>
+  <p class="lede">How to keep your photos on a drive you can hold, in a form that lasts, without paying rent for them. Written to be useful whether or not you ever use Gallerya.</p>
+</div></header>
+<div class="wrap">
+  <div class="cards">
   {%- assign guides = site.guides | sort: 'order' -%}
   {%- for g in guides %}
-    <li>
-      <a href="{{ g.url | relative_url }}"><h2>{{ g.title }}</h2></a>
-      <p>{{ g.description }}</p>
-    </li>
+    {% if forloop.first %}{% include article-card.html a=g h='h2' feature='1' %}{% else %}{% include article-card.html a=g h='h2' %}{% endif %}
   {%- endfor %}
-  </ul>
-  <p class="note">Dated posts, on why things work the way they do, are on the <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
-</article></div>
+  </div>
+  <p class="note listing-note">Dated posts, on why things work the way they do, are on the <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
+</div>
+</div>
+<script src="{{ '/assets/use-cases.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

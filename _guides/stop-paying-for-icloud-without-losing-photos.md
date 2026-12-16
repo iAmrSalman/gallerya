@@ -11,6 +11,8 @@ date: 2026-12-16
 last_modified_at: 2026-12-16
 order: 1
 keywords: [stop paying for iCloud, what happens if I stop paying for iCloud, backup photos without iCloud, Optimize iPhone Storage, iCloud alternative for photos]
+tint: azure
+kicker: Leaving iCloud
 ---
 
 The plans are not expensive month to month, which is why people keep paying. In the US, iCloud+

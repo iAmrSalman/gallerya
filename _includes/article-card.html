@@ -1,0 +1,18 @@
+{%- comment -%}
+  One guide or post as a card: its thumbnail (tools/thumbs/render.sh), its kicker, its title and
+  its description. The same glass and the same lit edge on hover as the home page's cards.
+    a        the document
+    h        the heading level for the title: h2 on an index page, h3 elsewhere
+    feature  true for the wide first card on an index page
+{%- endcomment -%}
+{%- assign a = include.a -%}
+{%- assign h = include.h | default: 'h3' -%}
+{%- assign mins = a.content | strip_html | number_of_words | divided_by: 220 | at_least: 1 -%}
+<a class="panel card persona{% if include.feature %} feature-card{% endif %}" href="{{ a.url | relative_url }}" data-accent="{{ a.tint | default: 'azure' }}">
+  <span class="card-thumb"><img src="{{ '/assets/thumbs/' | append: a.slug | append: '.jpg' | relative_url }}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+  <span class="card-body">
+    <span class="card-kicker">{{ a.kicker }}<span class="card-meta">{% if a.collection == 'posts' %}<time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: '%-d %b %Y' }}</time> · {% endif %}{{ mins }} min read</span></span>
+    <{{ h }} class="card-title">{{ a.title }}</{{ h }}>
+    <span class="card-text">{{ a.description }}</span>
+  </span>
+</a>

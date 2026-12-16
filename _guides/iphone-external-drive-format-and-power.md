@@ -10,6 +10,8 @@ date: 2026-12-16
 last_modified_at: 2026-12-16
 order: 3
 keywords: [iPhone external drive format, exFAT vs APFS iPhone, FAT32 4GB limit, NTFS iPhone, USB-C flash drive iPhone, does iPhone support external SSD, iPhone drive keeps disconnecting]
+tint: violet
+kicker: Drives
 ---
 
 ## Formats: which ones an iPhone can write

@@ -2,52 +2,99 @@
 layout: default
 ---
 {%- comment -%}
-  Guides (evergreen) and blog posts (dated) share this layout. The page's own Markdown ends with
-  its mention of Gallerya and the App Store link; this adds the breadcrumb, the dates, and links
-  to the other articles, so no article is a dead end.
+  Guides (evergreen) and blog posts (dated) share this layout.
+  - The page's tint (front matter `tint`) colours the light behind it and the accents, as each of
+    the app's screens has its own.
+  - The header pairs the title with the article's thumbnail.
+  - "In this guide" is built from the article's own h2s, minus the closing "Where Gallerya fits".
+  - That closing section is lifted into a glass panel, so the one mention of the app reads as a
+    separate, clearly marked part of the page rather than more of the article.
+  - Cards to the other articles at the foot, so no article is a dead end.
 {%- endcomment -%}
 {%- if page.collection == 'posts' -%}
-  {%- assign section_name = 'Blog' -%}{%- assign section_url = '/blog/' -%}{%- assign more_name = 'More from the blog' -%}
+  {%- assign section_name = 'Blog' -%}{%- assign section_url = '/blog/' -%}{%- assign more_name = 'More from the blog' -%}{%- assign kind = 'post' -%}
   {%- assign siblings = site.posts -%}{%- assign others = site.guides | sort: 'order' -%}{%- assign others_name = 'Guides' -%}
 {%- else -%}
-  {%- assign section_name = 'Guides' -%}{%- assign section_url = '/guides/' -%}{%- assign more_name = 'More guides' -%}
+  {%- assign section_name = 'Guides' -%}{%- assign section_url = '/guides/' -%}{%- assign more_name = 'More guides' -%}{%- assign kind = 'guide' -%}
   {%- assign siblings = site.guides | sort: 'order' -%}{%- assign others = site.posts -%}{%- assign others_name = 'On the blog' -%}
 {%- endif -%}
+{%- assign tint = page.tint | default: 'azure' -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 220 | at_least: 1 -%}
-<div class="column"><article class="prose">
+{%- assign fits = '<h2 id="where-gallerya-fits">' -%}
+<div class="article" data-tint="{{ tint }}" data-accent="{{ tint }}">
+<div class="read-progress" aria-hidden="true"></div>
+
+<header class="article-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="{{ '/' | relative_url }}">Gallerya</a> <span aria-hidden="true">›</span>
     <a href="{{ section_url | relative_url }}">{{ section_name }}</a>
   </nav>
-  <h1>{{ page.title }}</h1>
-  <p class="byline">
-    {%- if page.collection == 'posts' -%}
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
-    {%- else -%}
-    Updated <time datetime="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">{{ page.last_modified_at | default: page.date | date: '%-d %B %Y' }}</time>
-    {%- endif %} · {{ minutes }} min read · {{ site.author }}
-  </p>
-  {%- if page.summary %}
-  <p class="lede">{{ page.summary }}</p>
+  <div class="split">
+    <div class="copy">
+      {%- if page.kicker %}<span class="label accent">{{ page.kicker }}</span>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="lede">{{ page.summary }}</p>
+      {%- endif %}
+      <p class="byline">
+        {%- if page.collection == 'posts' -%}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time>
+        {%- else -%}
+        Updated <time datetime="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">{{ page.last_modified_at | default: page.date | date: '%-d %B %Y' }}</time>
+        {%- endif %} <span aria-hidden="true">·</span> {{ minutes }} min read <span aria-hidden="true">·</span> {{ site.author }}
+      </p>
+    </div>
+    <figure class="hero-art persona" data-sweep>
+      <img src="{{ '/assets/thumbs/' | append: page.slug | append: '.jpg' | relative_url }}" alt="" width="1200" height="630" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</div></header>
+
+<div class="column"><article class="prose">
+  {%- assign chunks = content | split: '<h2 id="' -%}
+  {%- if chunks.size > 3 %}
+  <nav class="toc" aria-labelledby="toc-heading">
+    <span class="label" id="toc-heading">In this {{ kind }}</span>
+    <ol>
+    {%- for c in chunks offset: 1 -%}
+      {%- assign id = c | split: '"' | first -%}
+      {%- unless id == 'where-gallerya-fits' -%}
+      {%- assign text = c | split: '</h2>' | first | split: '">' | last %}
+      <li><a href="#{{ id }}">{{ text }}</a></li>
+      {%- endunless -%}
+    {%- endfor %}
+    </ol>
+  </nav>
   {%- endif %}
 
+  {%- if content contains fits -%}
+  {%- assign parts = content | split: fits -%}
+{{ parts[0] }}
+  <section class="fits panel" aria-labelledby="where-gallerya-fits">
+    <img class="fits-icon" src="{{ '/assets/icon-180.png' | relative_url }}" alt="" width="56" height="56">
+    {{ fits }}{{ parts[1] }}
+  </section>
+  {%- else %}
 {{ content }}
-
-  <aside class="more" aria-labelledby="more-heading">
-    <h2 id="more-heading">{{ more_name }}</h2>
-    <ul>
-    {%- for a in siblings -%}{%- unless a.url == page.url %}
-      <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a></li>
-    {%- endunless -%}{%- endfor %}
-    </ul>
-    {%- if others.size > 0 %}
-    <h2>{{ others_name }}</h2>
-    <ul>
-    {%- for a in others limit: 4 %}
-      <li><a href="{{ a.url | relative_url }}">{{ a.title }}</a></li>
-    {%- endfor %}
-    </ul>
-    {%- endif %}
-  </aside>
+  {%- endif %}
 </article></div>
+
+<aside class="more" aria-labelledby="more-heading"><div class="wrap">
+  <h2 class="label" id="more-heading">{{ more_name }}</h2>
+  <div class="cards">
+  {%- for a in siblings -%}{%- unless a.url == page.url %}
+    {% include article-card.html a=a %}
+  {%- endunless -%}{%- endfor %}
+  </div>
+  {%- if others.size > 0 %}
+  <h2 class="label">{{ others_name }}</h2>
+  <div class="cards">
+  {%- for a in others limit: 3 %}
+    {% include article-card.html a=a %}
+  {%- endfor %}
+  </div>
+  {%- endif %}
+</div></aside>
+</div>
+<script src="{{ '/assets/use-cases.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
