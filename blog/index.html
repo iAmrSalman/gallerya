@@ -9,17 +9,19 @@ description: >-
   Notes on keeping your own photos: why sync is not a backup, the 3-2-1 rule for a phone, and what
   a local backup with no account means for your privacy.
 ---
-<div class="column"><article class="prose">
+<div class="listing" data-tint="violet" data-accent="violet">
+<header class="index-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Gallerya</a></nav>
-  <h1>Blog</h1>
-  <p class="lede">Why backups work the way they do, in plain words. Step-by-step how-tos are in the <a href="{{ '/guides/' | relative_url }}">guides</a>. Follow along with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
-  <ul class="index">
+  <span class="label accent">Blog</span>
+  <h1>Why backups work the way they do.</h1>
+  <p class="lede">In plain words. Step-by-step how-tos are in the <a href="{{ '/guides/' | relative_url }}">guides</a>. Follow along with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+</div></header>
+<div class="wrap">
+  <div class="cards">
   {%- for post in site.posts %}
-    <li>
-      <span class="label"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %B %Y' }}</time></span>
-      <a href="{{ post.url | relative_url }}"><h2>{{ post.title }}</h2></a>
-      <p>{{ post.description }}</p>
-    </li>
+    {% if forloop.first %}{% include article-card.html a=post h='h2' feature='1' %}{% else %}{% include article-card.html a=post h='h2' %}{% endif %}
   {%- endfor %}
-  </ul>
-</article></div>
+  </div>
+</div>
+</div>
+<script src="{{ '/assets/use-cases.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

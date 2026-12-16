@@ -259,13 +259,10 @@ last_modified_at: 2026-12-16
 <section id="guides" data-tint="azure"><div class="wrap">
   <span class="label">Guides</span>
   <h2>Useful whether or not you use Gallerya.</h2>
-  <div class="grid two">
+  <div class="cards">
     {%- assign guides = site.guides | sort: 'order' -%}
     {%- for g in guides %}
-    <a class="panel guide" href="{{ g.url | relative_url }}">
-      <h3>{{ g.title }}</h3>
-      <p>{{ g.description }}</p>
-    </a>
+    {% include article-card.html a=g %}
     {%- endfor %}
   </div>
   <p class="note">More on the <a href="{{ '/blog/' | relative_url }}">blog</a>: why <a href="{{ '/blog/sync-is-not-a-backup/' | relative_url }}">sync is not a backup</a>, <a href="{{ '/blog/3-2-1-backup-rule-for-iphone-photos/' | relative_url }}">the 3-2-1 rule for a phone</a>, and <a href="{{ '/blog/local-photo-backup-and-privacy/' | relative_url }}">what Data Not Collected means</a>.</p>

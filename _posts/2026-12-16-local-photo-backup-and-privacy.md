@@ -9,6 +9,8 @@ summary: >-
   drive you can hold.
 last_modified_at: 2026-12-16
 keywords: [photo backup privacy, Data Not Collected meaning, App Store privacy label, offline photo backup, private photo backup without cloud, no account photo backup]
+tint: azure
+kicker: Privacy
 ---
 
 ## What the label says

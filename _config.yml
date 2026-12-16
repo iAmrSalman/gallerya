@@ -23,7 +23,7 @@ app_store_url: https://apps.apple.com/app/apple-store/id6812938130?pt=129467971&
 
 # No theme: the layout in _layouts/default.html carries the app's own design language.
 plugins: []
-exclude: [README.md, SEO-AUDIT.md]
+exclude: [README.md, SEO-AUDIT.md, tools]
 
 # Guides are evergreen how-tos, at /guides/<name>/. The blog is dated, at /blog/<title>/, and is
 # what feed.xml carries. Both use the article layout.

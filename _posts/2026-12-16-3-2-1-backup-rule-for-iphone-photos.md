@@ -8,6 +8,8 @@ summary: >-
   somewhere else. Here is what it means when the library lives on a phone.
 last_modified_at: 2026-12-16
 keywords: [3-2-1 backup rule, 3-2-1 backup iPhone photos, how many backups of photos, off-site backup photos, one drive is one copy]
+tint: jade
+kicker: Backup basics
 ---
 
 ## The rule

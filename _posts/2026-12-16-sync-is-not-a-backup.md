@@ -8,6 +8,8 @@ summary: >-
   the photo you deleted by mistake, on every device, as soon as it syncs.
 last_modified_at: 2026-12-16
 keywords: [sync is not backup, iCloud Photos backup, is iCloud a backup, iCloud Photos delete from all devices, backup photos without iCloud]
+tint: violet
+kicker: iCloud Photos
 ---
 
 ## What sync is for
