@@ -28,7 +28,7 @@ year, and it is emptied by anyone who taps Delete All, or by iOS once the 30 day
 
 There is a second, quieter limit. When iCloud Photos is on, your iPhone's iCloud Backup does not
 include your photos, because they are already in iCloud Photos. So the library in iCloud is not
-backed up by iCloud Backup. It is the only copy iCloud keeps.
+backed up by iCloud Backup. It is one copy, and a deletion on any device reaches it.
 
 ## What a backup has to be
 
